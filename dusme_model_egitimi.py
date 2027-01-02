@@ -38,7 +38,8 @@ F = np.array([features(s) for s in smv])
 
 def metrics(true, pred):
     tn, fp, fn, tp = confusion_matrix(true, pred).ravel()
-    return [tp / (tp + fn), tn / (tn + fp), f1_score(true, pred), fp / (fp + tn)]
+    return [tp / (tp + fn), tn / (tn + fp), f1_score(true, pred), fp / (fp + tn),
+            (tp + tn) / (tp + tn + fp + fn)]
 
 
 def new_model():
@@ -58,7 +59,7 @@ for train, test in GroupKFold(n_splits=5).split(F, y, groups):   # kisiden bagim
 for name, r in [("Esik", res_th), ("Random Forest", res_rf)]:
     m, s = np.mean(r, axis=0), np.std(r, axis=0)
     print(f"\n{name}")
-    for i, k in enumerate(["Duyarlilik", "Ozgulluk", "F1", "Yanlis alarm"]):
+    for i, k in enumerate(["Duyarlilik", "Ozgulluk", "F1", "Yanlis alarm", "Dogruluk"]):
         print(f"  {k}: %{100 * m[i]:.2f} (+/- {100 * s[i]:.2f})")
 
 # Son model tum veriyle egitilir ve telefon icin disa aktarilir
