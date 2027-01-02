@@ -70,7 +70,7 @@ function alarm(){
 }
 function finishCal(){
  const v=cal.v,m=v.reduce((x,y)=>x+y,0)/v.length,sd=Math.sqrt(v.reduce((x,y)=>x+(y-m)**2,0)/v.length);
- cal=null;buf=[];peak=null;first=0;
+ cal=null;buf=[];peak=null;first=0;n=0;
  if(v.length>50&&sd<0.03&&m>0.9&&m<1.1){g0=m;log(`KALİBRASYON tamam | yerçekimi ${m.toFixed(3)} g | sapma ${sd.toFixed(3)}`);$('cal').textContent='Kalibre edildi (yinele)'}
  else log('KALİBRASYON başarısız: telefonu sabit bir yere koyup yineleyin')
 }
