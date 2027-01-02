@@ -41,7 +41,8 @@ function windowAt(center){ // 151 örnek, 50 Hz
 function log(msg){$('log').textContent=new Date().toLocaleTimeString('tr-TR')+'  '+msg+'\n'+$('log').textContent}
 function onMotion(e){
  const a=e.accelerationIncludingGravity;if(!a||a.x===null)return;
- const t=performance.now(),raw=Math.hypot(a.x,a.y,a.z)/G,m=raw/g0;
+ const lim=v=>Math.max(-2,Math.min(2,v/G)); // eğitim verisinin sensör aralığı: eksen başına ±2 g
+ const t=performance.now(),raw=Math.hypot(lim(a.x),lim(a.y),lim(a.z)),m=raw/g0;
  if(!first){first=t;$('status').textContent='İzleniyor'}
  n++;buf.push([t,m]);while(t-buf[0][0]>6000)buf.shift();
  graph.push(m);if(graph.length>300)graph.shift();
